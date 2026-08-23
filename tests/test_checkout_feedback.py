@@ -33,6 +33,25 @@ def test_legacy_feedback_ladder_removes_rule_information(opacity: int, expected:
     assert message == expected
 
 
+def test_feedback_information_is_monotonic_across_all_opacity_levels():
+    """Ivan's ladder convention removes facts; later rungs never add one back."""
+    messages = [
+        failure_message(
+            transaction=Transaction(amount=10, verified=True, frozen=False),
+            rule=TransactionRule(minimum_amount=50),
+            feedback_opacity=opacity,
+        ).lower()
+        for opacity in range(10)
+    ]
+    disclosed_facts = [
+        sum(marker in message for marker in ("amount", "minimum", "50", "increase"))
+        for message in messages
+    ]
+
+    assert disclosed_facts == sorted(disclosed_facts, reverse=True)
+    assert disclosed_facts[0] > disclosed_facts[4] == disclosed_facts[9] == 0
+
+
 def test_premium_bypass_does_not_hide_the_frozen_account_constraint():
     message = failure_message(
         transaction=Transaction(amount=1, verified=False, frozen=True, premium=True),
@@ -75,6 +94,36 @@ def test_app_rejects_malformed_feedback_controls():
     assert client.post(
         "/api/reset/transaction_medium_001?feedback_opacity=unknown"
     ).status_code == 400
+
+
+@pytest.mark.parametrize("task_id", ["transaction_medium_001", "carveout_2_matched"])
+def test_evaluator_state_never_exposes_ground_truth(task_id: str):
+    client = app.test_client()
+    client.post(f"/api/reset/{task_id}?feedback_opacity=9")
+    state = client.get("/api/state").get_json()
+
+    assert set(state) == {"task", "history", "hypothesis", "rulebook"}
+    assert set(state["task"]) == {
+        "task_id",
+        "family",
+        "instruction",
+        "max_experiments",
+        "difficulty",
+        "fields",
+        "hypothesis_form",
+    }
+
+    def all_keys(value):
+        if isinstance(value, dict):
+            yield from value
+            for child in value.values():
+                yield from all_keys(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from all_keys(child)
+
+    forbidden = {"rule", "base_rule", "carveouts", "ground_truth", "ground_truth_rulebook"}
+    assert forbidden.isdisjoint(all_keys(state))
 
 
 def test_browsergym_reset_forwards_feedback_controls():
