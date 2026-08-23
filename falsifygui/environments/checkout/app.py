@@ -24,6 +24,7 @@ from flask import Flask, abort, redirect, render_template, request, session, url
 from falsifygui.scoring.rulebook import RulebookError, validate_rulebook
 
 from .environment import Transaction, transaction_succeeds
+from .feedback import experiment_message
 from .task_loader import TaskInstance, list_tasks, load_task
 
 app = Flask(__name__)
@@ -83,18 +84,25 @@ def experiment():
     }
     state = task.schema.coerce_state(raw)
 
+    transaction = None
     if task.is_legacy():
         # Preserve the original engine's behaviour bit-for-bit on legacy tasks.
-        success = transaction_succeeds(
-            Transaction(state["amount"], state["verified"], state["frozen"], state["premium"]),
-            task.rule,
+        transaction = Transaction(
+            state["amount"], state["verified"], state["frozen"], state["premium"]
         )
+        success = transaction_succeeds(transaction, task.rule)
     else:
         from falsifygui.scoring.rulebook import compile_rulebook
 
         success = compile_rulebook(task.ground_truth_rulebook(), task.schema)(state)
 
-    result = "Transaction succeeded" if success else "Transaction failed"
+    result = experiment_message(
+        success,
+        transaction=transaction,
+        rule=task.rule,
+        feedback_level=session.get("feedback_level", "moderate"),
+        feedback_opacity=session.get("feedback_opacity"),
+    )
     history.append({**state, "result": result})
     session["history"], session["last_result"] = history, result
     return redirect(url_for("index"))
@@ -151,7 +159,24 @@ def reset_task(task_id: str):
         abort(404)
     session.clear()
     session["task_id"] = task_id
-    return {"status": "reset", "task": load_task(task_id).public_info()}
+    feedback_level = request.args.get("feedback_level", "moderate")
+    if feedback_level not in {"sparse", "moderate", "explicit"}:
+        abort(400, description="feedback_level must be sparse, moderate, or explicit")
+    session["feedback_level"] = feedback_level
+
+    raw_opacity = request.args.get("feedback_opacity")
+    if raw_opacity is not None:
+        try:
+            session["feedback_opacity"] = int(raw_opacity)
+        except ValueError:
+            abort(400, description="feedback_opacity must be an integer")
+
+    return {
+        "status": "reset",
+        "task": load_task(task_id).public_info(),
+        "feedback_level": feedback_level,
+        "feedback_opacity": session.get("feedback_opacity"),
+    }
 
 
 @app.post("/reset")

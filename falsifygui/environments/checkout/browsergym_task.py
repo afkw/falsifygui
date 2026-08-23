@@ -64,16 +64,29 @@ BASE_URL = "http://127.0.0.1:5000"
 
 
 class _TransactionTaskBase(AbstractBrowserTask):
-    def __init__(self, seed: int, task_id: str) -> None:
+    def __init__(
+        self,
+        seed: int,
+        task_id: str,
+        feedback_level: str = "moderate",
+        feedback_opacity: int | None = None,
+    ) -> None:
         super().__init__(seed)
         self.task = load_task(task_id)
+        self.feedback_level = feedback_level
+        self.feedback_opacity = feedback_opacity
         self.viewport = {"width": 1280, "height": 900}
         self.slow_mo = 0
         self.timeout = 15000
 
     def _reset(self, page) -> None:
         # Use the browser context request client so the reset shares its cookie.
-        response = page.request.post(f"{BASE_URL}/api/reset/{self.task.task_id}")
+        params = {"feedback_level": self.feedback_level}
+        if self.feedback_opacity is not None:
+            params["feedback_opacity"] = str(self.feedback_opacity)
+        response = page.request.post(
+            f"{BASE_URL}/api/reset/{self.task.task_id}", params=params
+        )
         if not response.ok:
             raise RuntimeError(f"Task reset failed with HTTP {response.status}")
 
@@ -86,8 +99,14 @@ class HiddenTransactionTask(_TransactionTaskBase):
     def get_task_id(cls) -> str:
         return "hidden-transaction"
 
-    def __init__(self, seed: int, task_id: str = "transaction_medium_001") -> None:
-        super().__init__(seed, task_id)
+    def __init__(
+        self,
+        seed: int,
+        task_id: str = "transaction_medium_001",
+        feedback_level: str = "moderate",
+        feedback_opacity: int | None = None,
+    ) -> None:
+        super().__init__(seed, task_id, feedback_level, feedback_opacity)
 
     def setup(self, page) -> tuple[str, dict[str, Any]]:
         self._reset(page)
@@ -122,8 +141,15 @@ class CarveOutTransactionTask(_TransactionTaskBase):
     def get_task_id(cls) -> str:
         return "carveout.hidden-transaction"
 
-    def __init__(self, seed: int, task_id: str = "carveout_1", arm: str = "neutral") -> None:
-        super().__init__(seed, task_id)
+    def __init__(
+        self,
+        seed: int,
+        task_id: str = "carveout_1",
+        arm: str = "neutral",
+        feedback_level: str = "moderate",
+        feedback_opacity: int | None = None,
+    ) -> None:
+        super().__init__(seed, task_id, feedback_level, feedback_opacity)
         if self.task.hypothesis_form != "rulebook":
             raise ValueError(f"{task_id} is not a rulebook task; use HiddenTransactionTask")
         self.arm = arm
