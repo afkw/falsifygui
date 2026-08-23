@@ -27,9 +27,17 @@ def build_env_rule_spec(environment: str) -> TaskInstance:
         from .adapters.form_rules import build_rule_spec
 
         return build_rule_spec()
+    if environment == "billing_form":
+        from .adapters.billing_form import build_rule_spec
+
+        return build_rule_spec()
+    if environment == "vehicle_form":
+        from .adapters.vehicle_form import build_rule_spec
+
+        return build_rule_spec()
     raise ValueError(
-        f"no scoring adapter for environment {environment!r} yet; "
-        "available: form_rules (billing_form / vehicle_form are the next to add)"
+        f"no scoring adapter for environment {environment!r}; "
+        "available: form_rules, billing_form, vehicle_form"
     )
 
 
