@@ -98,3 +98,21 @@ def test_model_config_is_pure_data():
     """No SDK import, no env read, at resolve time."""
     config = ModelConfig(name="anything")
     assert config.request_model == "anything"
+
+
+def test_base_url_env_overrides_the_preset_endpoint(monkeypatch):
+    """Two people, one preset: the env var swaps the Azure resource without
+    editing config files. Empty/unset env falls back to the preset literal."""
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    monkeypatch.delenv("FALSIFYGUI_BASE_URL", raising=False)
+    client = build_client(resolve_model("grok-4.3"))
+    assert "ivanhor2003" in str(client._client.base_url)
+
+    monkeypatch.setenv("FALSIFYGUI_BASE_URL", "https://aaron-resource.services.ai.azure.com/openai/v1")
+    client = build_client(resolve_model("grok-4.3"))
+    assert "aaron-resource" in str(client._client.base_url)
+
+    monkeypatch.setenv("FALSIFYGUI_BASE_URL", "")
+    client = build_client(resolve_model("grok-4.3"))
+    assert "ivanhor2003" in str(client._client.base_url)

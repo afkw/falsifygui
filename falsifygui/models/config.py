@@ -27,6 +27,12 @@ class ModelConfig(BaseModel):
     name: str
     model: str | None = None
     base_url: str | None = None  # None = provider SDK default endpoint
+    # When set and the named env var is non-empty, its value replaces base_url.
+    # This is how two people run the same preset against their own Azure
+    # resources: presets keep the original literal endpoints as defaults, and
+    # a teammate exports e.g. AZURE_CHECKOUT_BASE_URL with their resource's
+    # URL -- no preset edit, no fork drift. Resolved at client build time.
+    base_url_env: str | None = "FALSIFYGUI_BASE_URL"
     api_key_env: str = "OPENAI_API_KEY"
     api_version: str | None = None  # Azure api-version, when it matters
     temperature: float = 0.0
