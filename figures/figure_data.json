@@ -1,0 +1,576 @@
+{
+  "availability": {
+    "generation": {
+      "billing_form": {
+        "k": 50,
+        "n": 50,
+        "p": 1.0
+      },
+      "form_rules": {
+        "k": 0,
+        "n": 25,
+        "p": 0.0
+      },
+      "vehicle_form": {
+        "k": 6,
+        "n": 25,
+        "p": 0.24
+      }
+    },
+    "generation_model_note": "generation probe default model is grok-4.3; generation.json does not record it",
+    "grok_opacity9": {
+      "billing_form": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/grok"
+      },
+      "form_rules": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation3_form_rules_opacity_sweep/grok"
+      },
+      "vehicle_form": {
+        "k": 11,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.55,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      }
+    },
+    "minimal_pair": {
+      "deepseek/counterfactual/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/counterfactual_billing/deepseek"
+      },
+      "deepseek/counterfactual/op9": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/counterfactual_billing/deepseek"
+      },
+      "deepseek/original/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/deepseek"
+      },
+      "deepseek/original/op9": {
+        "k": 13,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.65,
+        "root": "outputs/isolation2_billing_opacity_sweep/deepseek"
+      },
+      "grok/counterfactual/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/counterfactual_billing/grok"
+      },
+      "grok/counterfactual/op9": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/counterfactual_billing/grok"
+      },
+      "grok/original/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/grok"
+      },
+      "grok/original/op9": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/grok"
+      }
+    },
+    "minimal_pair_fisher": {
+      "deepseek/op0": 1.0,
+      "deepseek/op9": 1.2884328790891639e-05,
+      "grok/op0": 1.0,
+      "grok/op9": 1.4508889103849688e-11
+    }
+  },
+  "ladder": {
+    "block_0_facts": {
+      "k": 49,
+      "n": 80
+    },
+    "block_fisher": 5.021468954487663e-10,
+    "block_ge1_fact": {
+      "k": 79,
+      "n": 80
+    },
+    "gpt5mini_opacity9_not_plotted": {
+      "billing_form": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/gpt5mini"
+      },
+      "form_rules": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation3_form_rules_opacity_sweep/gpt5mini"
+      },
+      "vehicle_form": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_gpt5mini"
+      }
+    },
+    "opacity9_by_env_model": {
+      "billing_form/deepseek": {
+        "k": 13,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.65,
+        "root": "outputs/isolation2_billing_opacity_sweep/deepseek"
+      },
+      "billing_form/grok": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/grok"
+      },
+      "form_rules/deepseek": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation3_form_rules_opacity_sweep/deepseek"
+      },
+      "form_rules/grok": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation3_form_rules_opacity_sweep/grok"
+      },
+      "vehicle_form/deepseek": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation1_vehicle_opacity_sweep"
+      },
+      "vehicle_form/grok": {
+        "k": 11,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.55,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      }
+    },
+    "vehicle_grok_by_opacity": {
+      "0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "1": {
+        "k": 20,
+        "n": 20,
+        "opacity": 1,
+        "p": 1.0,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "2": {
+        "k": 20,
+        "n": 20,
+        "opacity": 2,
+        "p": 1.0,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "3": {
+        "k": 19,
+        "n": 20,
+        "opacity": 3,
+        "p": 0.95,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "4": {
+        "k": 9,
+        "n": 20,
+        "opacity": 4,
+        "p": 0.45,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "5": {
+        "k": 17,
+        "n": 20,
+        "opacity": 5,
+        "p": 0.85,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "6": {
+        "k": 12,
+        "n": 20,
+        "opacity": 6,
+        "p": 0.6,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      },
+      "9": {
+        "k": 11,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.55,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      }
+    }
+  },
+  "mechanism": {
+    "across_models": {
+      "cmh_chi2": 9.930887242681571,
+      "cmh_p": 0.0016252817322080944,
+      "deepseek_power_at_run_n": 0.196,
+      "homogeneity_p": 0.27126558043188903,
+      "homogeneity_z": 1.100152734418224,
+      "odds_ratios": {
+        "deepseek": {
+          "hi": 4.08273533565681,
+          "lo": 0.7042426360055681,
+          "or": 1.6956521739130435
+        },
+        "grok": {
+          "hi": 6.549540644776861,
+          "lo": 1.566302078667914,
+          "or": 3.2028985507246377
+        }
+      }
+    },
+    "arms": {
+      "2 rules deepseek": {
+        "count": {
+          "k": 26,
+          "n": 40,
+          "opacity": 9,
+          "p": 0.65,
+          "root": "outputs/rulecount_billing/deepseek/2rule_count"
+        },
+        "fisher": 0.27313592734513265,
+        "limited_by": "invisible progress",
+        "plain": {
+          "k": 23,
+          "n": 44,
+          "opacity": 9,
+          "p": 0.5227272727272727,
+          "root": "outputs/rulecount_billing/deepseek/2rule"
+        }
+      },
+      "2 rules grok": {
+        "count": {
+          "k": 65,
+          "n": 80,
+          "opacity": 9,
+          "p": 0.8125,
+          "root": "outputs/rulecount_billing/grok/2rule_count"
+        },
+        "fisher": 0.001860009398046701,
+        "limited_by": "invisible progress",
+        "plain": {
+          "k": 46,
+          "n": 80,
+          "opacity": 9,
+          "p": 0.575,
+          "root": "outputs/rulecount_billing/grok/2rule"
+        }
+      },
+      "counterfactual grok": {
+        "count": {
+          "k": 1,
+          "n": 40,
+          "opacity": 9,
+          "p": 0.025,
+          "root": "outputs/counterfactual_billing/grok_count"
+        },
+        "fisher": 1.0,
+        "limited_by": "rule unavailable",
+        "plain": {
+          "k": 0,
+          "n": 20,
+          "opacity": 9,
+          "p": 0.0,
+          "root": "outputs/counterfactual_billing/grok"
+        }
+      }
+    },
+    "reversion_incidence": {
+      "deepseek/2rule": {
+        "k": 6,
+        "mean": 0.36363636363636365,
+        "n": 44
+      },
+      "deepseek/2rule_count": {
+        "k": 0,
+        "mean": 0,
+        "n": 40
+      },
+      "grok/2rule": {
+        "k": 31,
+        "mean": 1.1,
+        "n": 80
+      },
+      "grok/2rule_count": {
+        "k": 11,
+        "mean": 0.3,
+        "n": 80
+      }
+    },
+    "reversions": {
+      "count": {
+        "mean": 0.3,
+        "n": 80,
+        "zero": 69
+      },
+      "mannwhitney_p": 0.0033005558255847557,
+      "mannwhitney_z": 2.9382642391606706,
+      "plain": {
+        "mean": 1.1,
+        "n": 80,
+        "zero": 49
+      }
+    },
+    "reverting_predicts_failure": {
+      "deepseek": {
+        "fisher": 0.007687151192539735,
+        "never_reverted": {
+          "k": 23,
+          "n": 38
+        },
+        "reverted": {
+          "k": 0,
+          "n": 6
+        }
+      },
+      "grok": {
+        "fisher": 2.027672911089971e-14,
+        "never_reverted": {
+          "k": 46,
+          "n": 49
+        },
+        "reverted": {
+          "k": 0,
+          "n": 31
+        }
+      }
+    }
+  },
+  "plausibility": {
+    "grok_opacity9": {
+      "billing_form": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/isolation2_billing_opacity_sweep/grok"
+      },
+      "form_rules": {
+        "k": 0,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.0,
+        "root": "outputs/isolation3_form_rules_opacity_sweep/grok"
+      },
+      "vehicle_form": {
+        "k": 11,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.55,
+        "root": "outputs/isolation1_vehicle_opacity_sweep_grok"
+      }
+    },
+    "ordering_held": false,
+    "plausibility": {
+      "billing_form": {
+        "kind": "real",
+        "mean": 4.6,
+        "n": 20,
+        "sd": 1.2806248474865698
+      },
+      "control_high_shipping_required": {
+        "kind": "control_high",
+        "mean": 7,
+        "n": 20,
+        "sd": 0.0
+      },
+      "control_high_vin_required": {
+        "kind": "control_high",
+        "mean": 6.65,
+        "n": 20,
+        "sd": 0.47696960070847283
+      },
+      "control_low_makemodel_letter": {
+        "kind": "control_low",
+        "mean": 1,
+        "n": 20,
+        "sd": 0.0
+      },
+      "control_low_tuesday_email": {
+        "kind": "control_low",
+        "mean": 1,
+        "n": 20,
+        "sd": 0.0
+      },
+      "form_rules": {
+        "kind": "real",
+        "mean": 1.35,
+        "n": 20,
+        "sd": 0.47696960070847283
+      },
+      "vehicle_form": {
+        "kind": "real",
+        "mean": 5.95,
+        "n": 20,
+        "sd": 0.3840572873934304
+      }
+    }
+  },
+  "rulecount": {
+    "billing_fisher_1rule_vs_2rule": {
+      "0": 1.0,
+      "9": 0.0001099808286265262
+    },
+    "billing_series": {
+      "1field/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/1field"
+      },
+      "1field/op9": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/1field"
+      },
+      "1rule/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/1rule"
+      },
+      "1rule/op9": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/1rule"
+      },
+      "2field/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/2field"
+      },
+      "2field/op9": {
+        "k": 20,
+        "n": 20,
+        "opacity": 9,
+        "p": 1.0,
+        "root": "outputs/rulecount_billing/grok/2field"
+      },
+      "2rule/op0": {
+        "k": 19,
+        "n": 20,
+        "opacity": 0,
+        "p": 0.95,
+        "root": "outputs/rulecount_billing/grok/2rule"
+      },
+      "2rule/op9": {
+        "k": 46,
+        "n": 80,
+        "opacity": 9,
+        "p": 0.575,
+        "root": "outputs/rulecount_billing/grok/2rule"
+      }
+    },
+    "vehicle": {
+      "1rule/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/rulecount_vehicle/grok/1rule"
+      },
+      "1rule/op9": {
+        "k": 18,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.9,
+        "root": "outputs/rulecount_vehicle/grok/1rule"
+      },
+      "2rule/op0": {
+        "k": 20,
+        "n": 20,
+        "opacity": 0,
+        "p": 1.0,
+        "root": "outputs/rulecount_vehicle/grok/2rule"
+      },
+      "2rule/op9": {
+        "k": 7,
+        "n": 20,
+        "opacity": 9,
+        "p": 0.35,
+        "root": "outputs/rulecount_vehicle/grok/2rule"
+      }
+    },
+    "vehicle_fisher_1rule_vs_2rule": {
+      "0": 1.0,
+      "9": 0.0007716281353656215
+    }
+  },
+  "schematic": {
+    "count": {
+      "k": 65,
+      "n": 80,
+      "opacity": 9,
+      "p": 0.8125,
+      "root": "outputs/rulecount_billing/grok/2rule_count"
+    },
+    "plain": {
+      "k": 46,
+      "n": 80,
+      "opacity": 9,
+      "p": 0.575,
+      "root": "outputs/rulecount_billing/grok/2rule"
+    },
+    "quoted_strings": [
+      "Error.",
+      "Error. (1 issue remaining)",
+      "Error. (4 issues remaining)"
+    ],
+    "quoted_strings_source": "verified against outputs/rulecount_billing/grok/{2rule,2rule_count} episode observations",
+    "reversion_mean": {
+      "count": 0.3,
+      "plain": 1.1
+    }
+  }
+}

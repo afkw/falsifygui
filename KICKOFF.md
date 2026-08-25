@@ -10,9 +10,12 @@ starts with default confidence will be *worse* than one that starts warned.
 
 ---
 
-I'm continuing work on a research project. Read these three files before
+I'm continuing work on a research project. Read these files before
 responding — they are the source of truth and they are current:
 
+- `PAPER.md` — **start here if the task is writing the paper.** Self-contained:
+  the full story, the apparatus, every finding with its figure and how it was
+  measured, what must not be claimed, related work, and a 4-page structure.
 - `HANDOFF.md` — what the paper is about, what's settled, what's been
   **rejected and why**, the retraction history, and standing cautions.
 - `RESULTS.md` — every measurement. It is **generated** by
@@ -83,7 +86,7 @@ question.
 - API credentials are in `.env` (gitignored); the CLI auto-loads it. Two Azure
   deployments on different hostnames — see the sweep scripts.
 - Test suite: `.venv/bin/pytest tests/ -q --ignore=tests/test_end_to_end.py`
-  (158 passing as of handoff).
+  (167 passing as of handoff).
 
 Start by reading those files and telling me what you'd do first and why. If
 anything in them contradicts what I say in this message, the files win.

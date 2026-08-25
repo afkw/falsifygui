@@ -12,3 +12,7 @@ dist/
 outputs/*/
 !outputs/.gitkeep
 .DS_Store
+
+# Figure PNGs are regenerable previews of the committed PDFs;
+# `python scripts/make_figures.py` rebuilds both from outputs/.
+figures/*.png

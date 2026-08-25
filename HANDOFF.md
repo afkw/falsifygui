@@ -64,9 +64,14 @@ the data show and is safe to write.
   fact is worth as much as four, zero facts is a cliff. This was flagged by the
   novelty review as one of the specifically-new parts. Done.
 - **The minimal pair** is complete on both models at n=20/cell.
-- **The mechanism test** (violation count) is confirmed on grok. On deepseek it
-  is *directional but underpowered* — do not write it as a two-model
-  replication of the mechanism. The **effect** it explains does replicate.
+- **The mechanism test** (violation count) is confirmed on grok, and the
+  across-model question is now *analysed* rather than left as a per-model
+  pair. Stratified across both models it holds (CMH p=0.0016) and the two
+  models' odds ratios are not distinguishable. Still do not write the
+  per-model deepseek arm as a replication — it is p=0.27 — but do not write it
+  as a failed one either: it has **0.20 power** for the effect it observed.
+  Lead with the stratified test; show the per-model pair as the breakdown.
+  The **effect** it explains replicates on two models and two environments.
 - **The field-count dose-response** was run and **falsified the prediction it
   was built to test**. Cost does not scale with the number of fields; it is a
   step function. Chasing why produced the sharper mechanism: the operative
@@ -111,6 +116,16 @@ specific reason.
 - **Leading with falsification prompting.** Dead twice: the framing is occupied
   by two 2026 papers, AND the manipulation itself is inert across every arm in
   the final dataset (all p>=0.35). That null is reportable; the framing is not.
+- **The deepseek mechanism extension, as it was scoped.** Priced rather than
+  estimated: at the effect deepseek observed, power is 0.30 at n=80/arm and
+  0.48 at n=120/arm, and reaching 0.8 needs ~250/arm — roughly 1,800 episodes,
+  ~22h at the clean throughput and far worse if rate limits bite. The "2-3h"
+  version buys about 0.3 power, whose modal outcome is a second
+  non-significant result at larger n. That is *harder* to explain away than
+  the present one, so the cheap version is worse than not running it. Either
+  commit to ~250/arm or leave it. The stratified analysis is what closes this,
+  not more deepseek episodes.
+
 - **Writing the draft first.** Argued for early and it was wrong. Compute is
   the serialised resource; drafting compresses. What survives is narrower: 4
   pages is ~2,500 words and will not hold everything, so an *outline* early
@@ -147,9 +162,18 @@ about this environment was wrong" reportable at all.
 
 ## 5. Known weaknesses, honestly ranked
 
-1. **The mechanism is one model deep.** Extending deepseek would probably land
-   near p≈0.10 rather than clearing 0.05, because its effect looks genuinely
-   smaller. Worth knowing either way; not a guaranteed win.
+1. **The mechanism's causal test is one model deep per model.** Largely
+   defused rather than closed. The stratified test across both models is
+   significant, the per-model odds ratios are homogeneous, and the deepseek
+   arm's null sits at 0.20 power — uninformative, not contradictory. The
+   behavioural signature now runs on both models (episodes reverting: grok
+   31/80 → 11/80, deepseek 6/44 → 0/40), and reverting predicts failure on
+   both. Residual exposure, and write it this way: the homogeneity test is
+   itself low-powered, so it supports "no evidence of a difference" and never
+   "evidence of no difference". A reviewer may also read the stratified test
+   as post-hoc pooling — answered by presenting it as the primary across-model
+   estimate from the start, with both per-model tests beside it, rather than
+   introducing it after the deepseek p-value.
 2. **The hypothesis classifier is fitted.** Three per-environment failures were
    fixed *after* the validation that found them, so those figures are fitted
    until re-measured on a fresh seed. Contained: it touches only the

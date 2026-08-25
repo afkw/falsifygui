@@ -102,3 +102,34 @@ def test_kickoff_carries_the_calibration_warning():
     text = Path("KICKOFF.md").read_text()
     assert "retracted" in text.lower()
     assert "pgrep" in text, "the phantom-process gotcha costs a real debugging detour"
+
+
+# --- PAPER.md integrity --------------------------------------------------
+#
+# PAPER.md is the export a writing agent works from. Its failure modes are
+# losing a section, referencing a figure that was renamed, or quoting a number
+# that no longer matches the generated source. The first two are checkable.
+
+@pytest.mark.parametrize("section", [
+    "The one-paragraph version", "The story", "The apparatus", "The findings",
+    "Controls and negative results", "Do not claim these",
+    "Related work and positioning", "Writing the paper",
+    "Concrete material to quote", "Reproduction",
+])
+def test_paper_has_its_sections(section):
+    assert section in Path("PAPER.md").read_text(), f"PAPER.md lost '{section}'"
+
+
+def test_paper_figure_references_resolve():
+    import re
+    text = Path("PAPER.md").read_text()
+    refs = re.findall(r"!\[[^\]]*\]\((figures/[^)]+)\)", text)
+    assert refs, "PAPER.md references no figures"
+    for r in refs:
+        assert Path(r).exists(), f"PAPER.md references a missing figure: {r}"
+
+
+def test_paper_defers_to_generated_results():
+    # the whole point of the file split: prose must not become the source
+    text = Path("PAPER.md").read_text()
+    assert "RESULTS.md wins" in text

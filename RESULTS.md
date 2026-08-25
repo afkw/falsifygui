@@ -79,6 +79,33 @@ The series is a step function, not a gradient: 1, 2 and 3 fields are all at
 ceiling and only the 4th costs anything. The operative variable is not the
 number of fields but whether the repair needs a second submit-observe cycle.
 
+### Second environment — vehicle_form (grok)
+
+`DERIVED`. The rule-count manipulation ported to vehicle_form: same form,
+notes prefilled in both arms, only the exception tasks' constraint count
+differing. This is the arm that closed the finding's single-environment
+exposure, so it belongs in the generated table rather than in a commit
+message.
+
+| environment | arm | opacity 0 | opacity 9 |
+|---|---|---|---|
+| billing_form | 1rule | 20/20 (100%) | 20/20 (100%) |
+| billing_form | 2rule | 19/20 (95%) | 46/80 (57%) |
+| vehicle_form | 1rule | 20/20 (100%) | 18/20 (90%) |
+| vehicle_form | 2rule | 20/20 (100%) | 7/20 (35%) |
+
+vehicle_form 1rule vs 2rule — opacity 0: **p = 1.000**, opacity 9: **p = 7.72e-04**
+
+The same crossed interaction in both environments: no difference when the
+failure names the fields, a large one when it names nothing.
+
+> The pre-stated prediction for this run was that vehicle_form would NOT
+> collapse, because its rule A is a single field and so has no group to
+> finish before submitting. It collapsed. Agents do not batch the two
+> edits; they clear the plate, submit, and only then meet the notes rule —
+> which is a second submit-observe cycle, so the mechanism survives and
+> the guess about this environment did not. Recorded, not retracted.
+
 ---
 
 ## 4. Mechanism test — violation count
@@ -91,11 +118,61 @@ information; the opacity rung is unchanged.
 | grok | 46/80 (57%) | 65/80 (81%) | **p = 0.0019** |
 | deepseek | 23/44 (52%) | 26/40 (65%) | **p = 0.2731** |
 
-### Reversions per episode (grok, opacity 9)
+### Across models — the stratified test, and whether the small arm's null bites
 
-- plain: mean **1.10**, zero-reversion 49/80
-- + count: mean **0.30**, zero-reversion 69/80
-- Mann–Whitney **z = 2.94, p = 0.0033**
+`DERIVED`. The mechanism test is significant on grok and not on deepseek. Read as
+two independent verdicts that is a failed replication; read as one design it is not,
+because the deepseek arm never had the power to return anything else. Three checks,
+which together are what licenses the claim rather than the per-model pair alone.
+
+**1. Stratified across models (Cochran–Mantel–Haenszel):** χ² = 9.93, **p = 0.00163**, n = 244. This is the primary across-model estimate; the per-model tables above are the breakdown, not the headline.
+
+**2. The per-model effects are not distinguishable.**
+
+| model | plain | + count | odds ratio | 95% CI |
+|---|---|---|---|---|
+| grok | 46/80 (57%) | 65/80 (81%) | 3.20 | [1.57, 6.55] |
+| deepseek | 23/44 (52%) | 26/40 (65%) | 1.70 | [0.70, 4.08] |
+
+Difference of log odds ratios: **z = 1.10, p = 0.271**. No evidence the mechanism differs by model, which is what licenses the stratified test above. **This homogeneity test is itself low-powered**, so it supports "no evidence of a difference", never "evidence of no difference".
+
+**3. Power of the deepseek arm, at the effect it observed** (52% → 65%). Simulated, 3000 trials, seeded:
+
+| n per arm | power to reach p<0.05 |
+|---|---|
+| 44/40 (as run) | **0.20** |
+| 80 | 0.30 |
+| 120 | 0.48 |
+| 250 | 0.79 |
+
+A null at that power is uninformative, not contradictory. It also prices the obvious follow-up: doubling the arm buys ~0.3 power, and reaching 0.8 needs roughly 250 per arm — about 1,800 episodes. Either commit to that or do not start, because a second non-significant result at larger n is harder to explain than the present one.
+
+
+### Reversions per episode — the behavioural signature, both models
+
+`DERIVED`. A correct edit the agent later undid. This is the behaviour the
+mechanism says the count prevents, measured directly rather than inferred from
+the solve rate.
+
+| model | arm | mean | episodes with ≥1 | zero-reversion | Mann–Whitney |
+|---|---|---|---|---|---|
+| grok | plain `Error.` | 1.10 | 31/80 (38%) | 49/80 |  |
+| grok | + count | 0.30 | 11/80 (13%) | 69/80 | z = 2.94, p = 0.0033 |
+| deepseek | plain `Error.` | 0.36 | 6/44 (13%) | 38/44 |  |
+| deepseek | + count | 0.00 | 0/40 (0%) | 40/40 | z = 1.07, p = 0.2825 |
+
+deepseek reverts about a third as often as grok to begin with (means 0.36 vs 1.10) and reaches zero reversions in every counted episode. That is consistent with its smaller solve-rate effect — less of the target behaviour leaves the intervention less to prevent — but **two models is two points, and no dose relationship is tested here**. Offered as an observation, not a result.
+
+### Does reverting predict failure?
+
+`DERIVED`. The other half of the chain. If reverting did not predict failure the mechanism would be in trouble, so it is checked rather than assumed. Plain `Error.` arm only, opacity 9.
+
+| model | never reverted | reverted | Fisher |
+|---|---|---|---|
+| grok | 46/49 (93%) | 0/31 (0%) | **p = 2.03e-14** |
+| deepseek | 23/38 (60%) | 0/6 (0%) | **p = 7.69e-03** |
+
+> **Read this with its caveat.** An agent that undoes the correct answer and does not redo it fails by construction, so part of this gap is mechanical. What is not mechanical is how OFTEN it happens, and that the count reduces it. The `2rule_budget24` arm rules out the obvious alternative that these are step-budget casualties: 24 steps instead of 16 does not rescue them.
 
 ### Prompting condition — a clean null, and the licence to pool
 
@@ -166,7 +243,7 @@ does nothing for one that never had a candidate.
 | control_low_tuesday_email | control_low | 1.00 | 0.00 | 20 |
 | control_low_makemodel_letter | control_low | 1.00 | 0.00 | 20 |
 
-Predicted ordering held: **False**. Raters put vehicle_form ABOVE billing_form, i.e. backwards against their solve rates (vehicle solves 0% at zero-fact feedback, billing 82%). The control anchors pin both ends of the scale, so the range is genuinely in use and a compressed-scale explanation is closed off.
+Predicted ordering held: **False**. Raters put vehicle_form ABOVE billing_form, i.e. backwards against their solve rates at zero-fact feedback (vehicle 11/40 (27%), billing 33/40 (82%); grok and deepseek pooled, opacity 9). The control anchors pin both ends of the scale, so the range is genuinely in use and a compressed-scale explanation is closed off.
 
 **Report this as a negative control, never as the mechanism.** It is what motivated the generation probe, which does reproduce the solve ordering.
 
@@ -204,6 +281,7 @@ verified not to bind (v1 used 14 steps and BOUND; v2 uses 28 and supersedes it).
 | opacity sweeps | `outputs/isolation{1,2,3}_*` |
 | minimal pair | `outputs/counterfactual_billing/` |
 | rule-count family | `outputs/rulecount_billing/` |
+| rule-count, second environment | `outputs/rulecount_vehicle/` |
 | zero-shot control (v2 is the reportable one) | `outputs/zeroshot_control_v2/` |
 | generation probes | `outputs/hypothesis_generation*/` |
 | plausibility ratings | `outputs/rule_plausibility/` |
